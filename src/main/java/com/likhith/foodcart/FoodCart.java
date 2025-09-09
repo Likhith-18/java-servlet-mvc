@@ -7,6 +7,8 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+import java.sql.SQLException;
+import java.util.List;
 
 @WebServlet("/FoodCart")
 public class FoodCart extends HttpServlet {
@@ -14,10 +16,16 @@ public class FoodCart extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
 //		response.getWriter().append("Served at: ").append(request.getContextPath()).append(" from likhith");
-		String[] foodItems = {"Dosa","Idli","Poori","Veg Pulao"};
 		
-		request.setAttribute("foodItems", foodItems);
- 		
+		try {
+			List<Food> foodItems = FoodCartDbUtil.getFoodList();
+			System.out.println(foodItems);
+			request.setAttribute("foodItems", foodItems);
+		} catch (ClassNotFoundException | SQLException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		
 		RequestDispatcher dispatcher = request.getRequestDispatcher("show-food.jsp");
 		dispatcher.forward(request, response);
 	}

@@ -9,7 +9,7 @@
 </head>
 <body>
 	<c:forEach var="item" items="${foodItems}"> 
-		${item}
+		${item.name}
 	</c:forEach>
 	
 </body>
